@@ -1,19 +1,32 @@
 pre-commit:
   parallel: true
   jobs:
-    - name: biome
-      glob: "*.{js,mjs,cjs,ts,tsx,jsx,json,jsonc,css,html}"
-      exclude:
-        - "src/mygo.ts"
-      run: bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
-      stage_fixed: true
-    - name: gofmt
-      glob: "*.go"
-      run: gofmt -w {staged_files}
-      stage_fixed: true
-    - name: go-vet
-      glob: "*.go"
-      run: go vet ./...
+    - name: frontend
+      group:
+        piped: true
+        jobs:
+          - name: oxfmt
+            glob: "*.{js,mjs,cjs,ts,tsx,jsx,json,jsonc,css,html,md,yml,yaml}"
+            exclude:
+              - "src/mygo.ts"
+            run: bunx oxfmt --write --no-error-on-unmatched-pattern {staged_files}
+            stage_fixed: true
+          - name: oxlint
+            glob: "*.{js,mjs,cjs,ts,tsx,jsx}"
+            exclude:
+              - "src/mygo.ts"
+            run: bunx oxlint --deny-warnings {staged_files}
+    - name: go
+      group:
+        piped: true
+        jobs:
+          - name: gofmt
+            glob: "*.go"
+            run: gofmt -w {staged_files}
+            stage_fixed: true
+          - name: go-vet
+            glob: "*.go"
+            run: go vet ./...
 
 commit-msg:
   jobs:
