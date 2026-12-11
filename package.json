@@ -1,0 +1,33 @@
+{
+  "name": "goclash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mygo dev",
+    "dev:ios": "mygo dev -platform ios",
+    "dev:android": "mygo dev -platform android",
+    "build": "mygo build",
+    "generate": "mygo generate",
+    "dev:web": "vite",
+    "build:web": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "format": "biome format --write . && gofmt -w .",
+    "format:check": "biome format . && test -z \"$(gofmt -l .)\"",
+    "lint": "biome lint . && go vet ./...",
+    "lint:fix": "biome check --write .",
+    "check": "biome check . && tsc --noEmit && test -z \"$(gofmt -l .)\" && go vet ./...",
+    "prepare": "lefthook install"
+  },
+  "dependencies": {
+    "mygo-runtime": "^1.0.0-beta.10"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "lefthook": "^2.3.2",
+    "mygo-cli": "^1.0.0-beta.10",
+    "typescript": "^7",
+    "vite": "^8"
+  }
+}
